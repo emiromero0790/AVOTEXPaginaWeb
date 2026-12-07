@@ -343,7 +343,28 @@
         arts.forEach(function (a) { io.observe(a); });
     }
 
+    /* ---------- 5. Ejemplos animados de los paquetes ----------
+       Cada video corre en bucle solo mientras se ve; con movimiento
+       reducido se queda en su imagen fija (poster). */
+    function initPlanVideos() {
+        var vids = qa('[data-plan-video]');
+        if (!vids.length || reduceMotion.matches || !('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                var v = e.target;
+                if (e.isIntersecting) {
+                    var p = v.play();
+                    if (p && p.catch) p.catch(function () {});
+                } else {
+                    v.pause();
+                }
+            });
+        }, { threshold: 0.35 });
+        vids.forEach(function (v) { io.observe(v); });
+    }
+
     function start() {
+        initPlanVideos();
         initDrawings();
         initSeek();
         initMotion();

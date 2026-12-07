@@ -58,5 +58,5 @@ gráfico: no son datos topográficos reales, y la página lo indica junto con lo
 |---|---|---|
 | `assets/vex/dw-bu-*.webp`, `dw-ej-landing-*.webp` | Ejemplo y paquete Landing | Capturas de `betweenus.html`, trabajo real de VEX |
 | `assets/vex/dw-ej-ecom-*.webp` | Paquete E-commerce a la medida | Recortes de `ffd-dashboard.webp` y `ffd-pagar.webp` (sistema real de Frutas Finas Durán) |
-| `assets/vex/dw-ej-corp-*.webp`, `dw-ej-citas-*.webp`, `dw-ej-tienda-*.webp` | Paquetes Corporativo, Citas y Tienda | Mockups originales diseñados en HTML/CSS para esta página. Marcas ficticias (Nogal, Sonríe Dental, Tzintzun Café); en la página se etiquetan como «Diseño de ejemplo» |
+| `assets/vex/dw-ej-corp-*`, `dw-ej-citas-*`, `dw-ej-tienda-*` (`.mp4`, `.webm` y póster `.webp`) | Paquetes Corporativo, Citas y Tienda | Mockups animados originales, diseñados en HTML/CSS para esta página y grabados cuadro por cuadro (8 s en bucle). Marcas ficticias (Nogal, Sonríe Dental, Tzintzun Café); en la página se etiquetan como «Diseño de ejemplo» |
 | Dibujos de «Cómo trabajamos» | SVG en línea | Propios |
