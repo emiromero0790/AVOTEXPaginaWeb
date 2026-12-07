@@ -660,3 +660,16 @@ p { text-wrap: pretty; }
     .index { animation: none; }
     *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* Fila de servicio que abre su propia página (Desarrollo web → desarrollo-web.html).
+   El enlace cubre toda la fila; la franja de inversión sigue funcionando encima. */
+.svc__link { text-decoration: none; color: inherit; display: inline-flex; align-items: baseline; gap: 0.35em; }
+.svc__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.svc__go { font-size: 0.6em; display: inline-block; transition: transform 200ms var(--ease-out); }
+.svc__row--link { cursor: pointer; }
+.svc__link:focus-visible { outline: none; }
+.svc__link:focus-visible::after { outline: 2px solid #fff; outline-offset: -4px; mix-blend-mode: difference; }
+@media (hover: hover) and (pointer: fine) {
+    .svc__row--link:hover .svc__go { transform: translateX(0.25em); }
+}
+.svc__row--link:active { transform: scale(0.995); }
