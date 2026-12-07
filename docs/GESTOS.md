@@ -80,17 +80,10 @@ Para actualizar MediaPipe: copia el paquete nuevo en `assets/vendor/mediapipe/ta
 `avotex-gestos.js`. Como la ruta incluye la versión, la caché inmutable no sirve archivos viejos.
 Si cambias el modelo, usa otro nombre de archivo por la misma razón.
 
-## Entrada por gesto en el login (solo para exponer el proyecto) · `avotex-acceso-gestos.js`
+## Login (`dashboard.html`)
 
-En `dashboard.html`, para entrar sin escribir correo ni contraseña:
-
-1. Al **abrir la página** se enciende la cámara. La primera vez el navegador pide permiso; en el equipo
-   del stand se concede una vez y queda recordado.
-2. **Pulgar abajo 👎** (dislike) frente a la webcam ~1 s → inicia sesión e **entra al Panel Administrador**
-   (`avotex-admin.html`).
-
-Inicia sesión de verdad con Firebase (no salta la autenticación); las credenciales están en la constante
-`ACCESO` al inicio de `avotex-acceso-gestos.js` (ahí también se cambia el destino y el tiempo del gesto).
+El login ya no enciende la cámara ni tiene entrada por gesto: se entra solo con correo y contraseña.
+La entrada por pulgar abajo (`avotex-acceso-gestos.js`) se retiró el 7 de diciembre de 2026.
 
 ### Dentro del Panel Administrador · `assets/admin/admin-gestos.js` y `assets/admin/admin-futurista.css`
 
@@ -121,10 +114,6 @@ un minuto** (~54 s medidos):
 `avotex-presentacion.js` y su `<script>` en `avotex.html`, y el botón `#presentacionBtn` con su `<script>` en
 `admin.html`.
 
-> ⚠ **Seguridad.** Es temporal. Las credenciales quedan visibles en el código fuente de la página: cualquiera
-> que abra «Ver código fuente» las ve. La cámara queda encendida en el login. Úsalo solo en el stand. Al
-> terminar el evento: borra `avotex-acceso-gestos.js`, quita sus dos `<script>` de `dashboard.html` y **cambia
-> la contraseña** de esa cuenta.
 
 
 ## Ajustes (archivo: `avotex-gestos-core.js`, objeto `DEFAULTS`)
