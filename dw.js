@@ -200,6 +200,13 @@
                 scale: 0.94, filter: 'brightness(0.9)', ease: 'none',
                 scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: 0.3 }
             });
+            var shots = q('.plan__shots', li);
+            // Los ejemplos del paquete anterior se apagan del todo: si no, se
+            // asomarían detrás de los del siguiente cuando las tarjetas se apilan.
+            if (shots) gsap.fromTo(shots, { autoAlpha: 1 }, {
+                autoAlpha: 0, ease: 'none',
+                scrollTrigger: { trigger: next, start: 'top 90%', end: 'top 55%', scrub: 0.3 }
+            });
         });
     }
 
@@ -319,7 +326,25 @@
         if (mq.addEventListener) mq.addEventListener('change', reset); else mq.addListener(reset);
     }
 
+    /* ---------- 4. Dibujos de «Cómo trabajamos» ----------
+       Se trazan la primera vez que aparecen (también dentro del recorrido
+       lateral fijado). Con movimiento reducido quedan dibujados. */
+    function initDrawings() {
+        var arts = qa('.how__art');
+        if (!arts.length || reduceMotion.matches || !('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('draw-on');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('is-drawn');
+                io.unobserve(e.target);
+            });
+        }, { threshold: 0.5 });
+        arts.forEach(function (a) { io.observe(a); });
+    }
+
     function start() {
+        initDrawings();
         initSeek();
         initMotion();
         initMobile();

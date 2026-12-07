@@ -51,3 +51,12 @@ gráfico: no son datos topográficos reales, y la página lo indica junto con lo
 
 - GSAP 3.13.0 + ScrollTrigger + DrawSVGPlugin, en `assets/vendor/gsap/` (licencia estándar de GSAP, gratuita
   para uso comercial desde la versión 3.13).
+
+## Desarrollo web (`desarrollo-web.html`, diciembre 2026)
+
+| Archivo | Uso | Origen |
+|---|---|---|
+| `assets/vex/dw-bu-*.webp`, `dw-ej-landing-*.webp` | Ejemplo y paquete Landing | Capturas de `betweenus.html`, trabajo real de VEX |
+| `assets/vex/dw-ej-ecom-*.webp` | Paquete E-commerce a la medida | Recortes de `ffd-dashboard.webp` y `ffd-pagar.webp` (sistema real de Frutas Finas Durán) |
+| `assets/vex/dw-ej-corp-*.webp`, `dw-ej-citas-*.webp`, `dw-ej-tienda-*.webp` | Paquetes Corporativo, Citas y Tienda | Mockups originales diseñados en HTML/CSS para esta página. Marcas ficticias (Nogal, Sonríe Dental, Tzintzun Café); en la página se etiquetan como «Diseño de ejemplo» |
+| Dibujos de «Cómo trabajamos» | SVG en línea | Propios |
