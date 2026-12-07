@@ -546,7 +546,7 @@ p { text-wrap: pretty; }
     .folio__links a:nth-child(1), .folio__links a:nth-child(4) { display: none; }
 }
 @media (max-width: 1100px) {
-    .folio__links { display: none; }
+    .folio__links a:not(.folio__cta) { display: none; }
     .sys { grid-template-columns: 1fr; }
     .sys__map { height: 62vw; }
 }
@@ -647,6 +647,8 @@ p { text-wrap: pretty; }
     .foot__base p:first-child { padding-bottom: 1rem; }
 }
 @media (max-width: 520px) {
+    .folio__cta-price { display: none; }
+    .folio__links .folio__cta { padding: 0 0.85rem; font-size: 0.78rem; min-height: 2.25rem; }
     .folio__toggle span:last-child { display: none; }
     .folio__toggle { padding: 0 0.25rem; }
     .layers__frames { grid-template-columns: 1fr; }
@@ -673,3 +675,19 @@ p { text-wrap: pretty; }
     .svc__row--link:hover .svc__go { transform: translateX(0.25em); }
 }
 .svc__row--link:active { transform: scale(0.995); }
+
+/* Acceso destacado a Páginas web en el folio. El folio usa mix-blend-mode:
+   difference, así que la píldora blanca se ve blanca sobre negro y negra
+   sobre blanco: siempre contrasta con el capítulo que tiene debajo. */
+.folio__links .folio__cta {
+    gap: 0.35em; min-height: 2.5rem; padding: 0 1.1rem; margin-left: 0.25rem;
+    align-self: center; border-radius: 999px; background: #fff; color: #000;
+    font-weight: 700; white-space: nowrap;
+    transition: transform 120ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+.folio__cta-price { font-weight: 500; opacity: 0.7; }
+.folio__links .folio__cta:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) {
+    .folio__links .folio__cta:hover { background-size: 0 0; box-shadow: 0 0 0 3px #000, 0 0 0 4px #fff; }
+}
+.folio__links .folio__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
