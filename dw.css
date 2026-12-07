@@ -319,3 +319,78 @@
     .seek__opt::before, .seek__a { transition: none; }
     .dwh__shot .browser { transform: none; }
 }
+
+/* =========================================================
+   Celular (.m-mob): sin scroll ligado, entradas por tiempo
+   ========================================================= */
+@media (max-width: 899px) {
+    /* Portada: el titular sube línea por línea y el navegador llega girando */
+    .m-mob [data-dwh].is-in .dwh__copy > * { transition: opacity 700ms var(--ease-out), translate 850ms var(--ease-out); }
+    .m-mob [data-dwh].is-in .dwh__copy > :nth-child(2) { transition-delay: 80ms; }
+    .m-mob [data-dwh].is-in .dwh__copy > :nth-child(3) { transition-delay: 160ms; }
+    .m-mob [data-dwh].is-in .dwh__copy > :nth-child(4) { transition-delay: 240ms; }
+    .m-mob [data-dwh].is-in .dwh__copy > :nth-child(5) { transition-delay: 320ms; }
+    .m-mob [data-dwh]:not(.is-in) .dwh__copy > * { opacity: 0; translate: 0 1.4rem; }
+    .m-mob .dwh__title em { clip-path: inset(0 0 0 0); }
+    .m-mob [data-dwh].is-in .dwh__title em { transition: clip-path 900ms var(--ease-out) 450ms; }
+    .m-mob [data-dwh]:not(.is-in) .dwh__title em { clip-path: inset(0 100% 0 0); }
+    .m-mob [data-dwh].is-in .dwh__shot { transition: opacity 900ms var(--ease-out) 350ms, translate 1100ms var(--ease-out) 350ms, rotate 1100ms var(--ease-out) 350ms; }
+    .m-mob [data-dwh]:not(.is-in) .dwh__shot { opacity: 0; translate: 0 3rem; rotate: 4deg; }
+    .m-mob [data-dwh].is-in .dwh__word { transition: opacity 1400ms var(--ease-out) 200ms; }
+    .m-mob [data-dwh]:not(.is-in) .dwh__word { opacity: 0; }
+
+    /* Ejemplo: la nota de la parte que se está viendo se marca */
+    .m-mob .demo__notes li.is-in { transition: opacity 300ms var(--ease-out), translate 850ms var(--ease-out); }
+    .m-mob .demo__notes li.is-in:not(.is-now) { opacity: 0.45; }
+    .m-mob .demo__notes li.is-now h3::before {
+        content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.55rem;
+        border-radius: 50%; background: currentColor; vertical-align: 0.15em;
+    }
+
+    /* Paquetes: el precio con descuento entra un instante después de la tarjeta */
+    .m-mob .plan.is-in .plan__now { animation: dw-pop 700ms var(--ease-out) both; animation-delay: calc(var(--d, 0) * 1ms + 350ms); }
+}
+@keyframes dw-pop { from { opacity: 0; scale: 0.92; } to { opacity: 1; scale: 1; } }
+
+/* =========================================================
+   Paquetes · dos ejemplos debajo de cada tarjeta
+   ========================================================= */
+.plan__shots {
+    display: grid; grid-template-columns: repeat(2, min(28vw, 46vh)) minmax(0, 1fr);
+    gap: clamp(0.9rem, 1.6vw, 1.5rem); align-items: end;
+    padding: clamp(1rem, 2vw, 1.6rem) clamp(1.6rem, 3vw, 3rem) 0;
+}
+.plan__shot img {
+    width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0;
+    border-radius: 0.8rem; background: var(--paper-2);
+    box-shadow: 0 0 0 1px var(--line), 0 18px 36px -22px rgba(10, 10, 10, 0.4);
+}
+.plan__shot figcaption { margin-top: 0.6rem; font-size: 0.82rem; font-weight: 600; }
+.plan__shots-note {
+    align-self: end; padding-bottom: 2.1rem;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute);
+}
+@media (min-width: 900px) {
+    .m-desk .plans__list { gap: 14vh; }
+}
+@media (max-width: 899px) {
+    .plan__shots { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.9rem 0.25rem 0; gap: 0.75rem; }
+    .plan__shots-note { grid-column: 1 / -1; padding: 0; margin-top: -0.25rem; }
+    .plan__shot figcaption { font-size: 0.74rem; }
+}
+
+/* =========================================================
+   Cómo trabajamos · un dibujo por paso
+   ========================================================= */
+.how__art { display: block; width: min(100%, 15rem); height: auto; margin: 1.5rem 0 0; overflow: visible; }
+.how__art * {
+    fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+.m-desk .how__art { margin: auto 0 0; width: min(100%, 17rem); }
+.m-desk .how__step h3 { margin-top: 1.6rem; }
+/* Se dibuja al aparecer (dw.js pone .draw-on solo si hay movimiento) */
+.draw-on .how__art:not(.is-drawn) * { stroke-dashoffset: 1; }
+.draw-on .how__art.is-drawn * { transition: stroke-dashoffset 1400ms var(--ease-out); }
+.draw-on .how__art.is-drawn *:nth-child(n+3) { transition-delay: 180ms; }
+.draw-on .how__art.is-drawn *:nth-child(n+5) { transition-delay: 360ms; }

@@ -115,12 +115,12 @@
         gsap.registerPlugin(ScrollTrigger);
 
         var mm = gsap.matchMedia();
+        // Solo escritorio: en celular el scroll no dirige nada (ver initMobile)
         mm.add({
-            desk: '(min-width: 900px) and (prefers-reduced-motion: no-preference)',
-            mob: '(max-width: 899px) and (prefers-reduced-motion: no-preference)'
+            desk: '(min-width: 900px) and (prefers-reduced-motion: no-preference)'
         }, function (ctx) {
             var desk = ctx.conditions.desk;
-            if (!desk && !ctx.conditions.mob) return;
+            if (!desk) return;
 
             heroScene(gsap, desk);
             painScene(gsap);
@@ -200,6 +200,13 @@
                 scale: 0.94, filter: 'brightness(0.9)', ease: 'none',
                 scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: 0.3 }
             });
+            var shots = q('.plan__shots', li);
+            // Los ejemplos del paquete anterior se apagan del todo: si no, se
+            // asomarían detrás de los del siguiente cuando las tarjetas se apilan.
+            if (shots) gsap.fromTo(shots, { autoAlpha: 1 }, {
+                autoAlpha: 0, ease: 'none',
+                scrollTrigger: { trigger: next, start: 'top 90%', end: 'top 55%', scrub: 0.3 }
+            });
         });
     }
 
@@ -266,9 +273,81 @@
         });
     }
 
+    /* ---------- 3. Celular ----------
+       vex.js ya hace entrar cada bloque al aparecer. Aquí, lo propio:
+       el ejemplo de Between Us se recorre solo dentro del navegador y del
+       teléfono, en bucle lento, mientras está a la vista, y la nota
+       del lado acompaña la parte que se está viendo. */
+    function initMobile() {
+        var M = window.VEXMobile;
+        var stage = q('[data-demo]');
+        if (!M || !stage || !('IntersectionObserver' in window)) return;
+        var mq = window.matchMedia(M.query);
+        var pairs = [
+            [q('[data-demo-view]', stage), q('[data-demo-img]', stage)],
+            [q('[data-demo-phone]', stage), q('[data-demo-phone-img]', stage)]
+        ];
+        var notes = qa('[data-demo-notes] li', stage);
+        var marks = [0, 0.12, 0.42, 0.66, 0.84];
+        var CYCLE = 26000; // ms de ida; la vuelta es igual
+        var t0 = 0, raf = 0, on = false;
+
+        function distances() {
+            return pairs.map(function (p) { return Math.max(0, p[1].offsetHeight - p[0].clientHeight); });
+        }
+        function frame(now) {
+            raf = 0;
+            if (!on || !mq.matches) return;
+            if (!t0) t0 = now;
+            var u = ((now - t0) % (CYCLE * 2)) / CYCLE;       // 0..2
+            var p = u <= 1 ? u : 2 - u;                          // ida y vuelta
+            // Pausa breve en cada extremo y suavizado tipo «ease-in-out»
+            var k = Math.min(1, Math.max(0, (p - 0.04) / 0.92));
+            k = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+            var d = distances();
+            pairs.forEach(function (pr, i) { pr[1].style.transform = 'translate3d(0,' + (-d[i] * k).toFixed(1) + 'px,0)'; });
+            var at = 0;
+            marks.forEach(function (m, i) { if (k >= m) at = i; });
+            notes.forEach(function (n, i) { n.classList.toggle('is-now', i === at); });
+            raf = window.requestAnimationFrame(frame);
+        }
+        var io = new IntersectionObserver(function (entries) {
+            on = entries[0].isIntersecting && mq.matches;
+            if (on && !raf) raf = window.requestAnimationFrame(frame);
+        }, { threshold: 0.2 });
+        io.observe(q('.demo__screens', stage));
+
+        var reset = function () {
+            if (mq.matches) return;
+            on = false;
+            pairs.forEach(function (pr) { pr[1].style.transform = ''; });
+            notes.forEach(function (n) { n.classList.remove('is-now'); });
+        };
+        if (mq.addEventListener) mq.addEventListener('change', reset); else mq.addListener(reset);
+    }
+
+    /* ---------- 4. Dibujos de «Cómo trabajamos» ----------
+       Se trazan la primera vez que aparecen (también dentro del recorrido
+       lateral fijado). Con movimiento reducido quedan dibujados. */
+    function initDrawings() {
+        var arts = qa('.how__art');
+        if (!arts.length || reduceMotion.matches || !('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('draw-on');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('is-drawn');
+                io.unobserve(e.target);
+            });
+        }, { threshold: 0.5 });
+        arts.forEach(function (a) { io.observe(a); });
+    }
+
     function start() {
+        initDrawings();
         initSeek();
         initMotion();
+        initMobile();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();

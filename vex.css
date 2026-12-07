@@ -691,3 +691,67 @@ p { text-wrap: pretty; }
     .folio__links .folio__cta:hover { background-size: 0 0; box-shadow: 0 0 0 3px #000, 0 0 0 4px #fff; }
 }
 .folio__links .folio__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* =========================================================
+   Movimiento en celular (.m-mob, lo pone vex.js)
+   El scroll no dirige nada: cada bloque entra una vez, por tiempo,
+   cuando aparece. Solo transform/opacity/clip-path. Sin .m-mob
+   (sin JS, movimiento reducido o escritorio) todo está en su sitio.
+   ========================================================= */
+.m-mob [data-rv].is-in {
+    transition:
+        opacity 700ms var(--ease-out),
+        translate 850ms var(--ease-out),
+        scale 900ms var(--ease-out),
+        clip-path 900ms var(--ease-out);
+    transition-delay: calc(var(--d, 0) * 1ms);
+}
+.m-mob [data-rv="up"]:not(.is-in) { opacity: 0; translate: 0 1.6rem; }
+.m-mob [data-rv="media"]:not(.is-in) { opacity: 0; translate: 0 2.5rem; scale: 0.94; }
+.m-mob img[data-rv="media"]:not(.is-in), .m-mob picture[data-rv="media"]:not(.is-in) { clip-path: inset(22% 0 0 0); scale: 1.06; }
+.m-mob img[data-rv="media"].is-in, .m-mob picture[data-rv="media"].is-in { clip-path: inset(0 0 0 0); }
+
+/* Títulos: las palabras suben una tras otra */
+.m-mob [data-rv="words"] .w { display: inline-block; }
+.m-mob [data-rv="words"].is-in .w {
+    transition: opacity 600ms var(--ease-out), translate 750ms var(--ease-out);
+    transition-delay: calc(var(--d, 0) * 1ms + var(--w, 0) * 55ms);
+}
+.m-mob [data-rv="words"]:not(.is-in) .w { opacity: 0; translate: 0 0.45em; }
+
+/* Portada: las cinco tiras de it'sVEX llegan desde lados opuestos y encajan */
+.m-mob [data-hero].is-in .slice { transition: translate 1100ms var(--ease-out), opacity 500ms var(--ease-out); transition-delay: calc(120ms + var(--i) * 70ms); }
+.m-mob [data-hero]:not(.is-in) .slice:nth-child(odd) { translate: -38vw 0; opacity: 0; }
+.m-mob [data-hero]:not(.is-in) .slice:nth-child(even) { translate: 38vw 0; opacity: 0; }
+.m-mob [data-hero].is-in [data-hero-copy] { transition: opacity 700ms var(--ease-out) 650ms, translate 800ms var(--ease-out) 650ms; }
+.m-mob [data-hero]:not(.is-in) [data-hero-copy] { opacity: 0; translate: 0 1.25rem; }
+.m-mob [data-hero].is-in .hero__fg { transition: scale 900ms var(--ease-out) 900ms; }
+.m-mob .hero .hero__fg--a { transform-origin: 0 50%; }
+.m-mob .hero .hero__fg--b { transform-origin: 100% 50%; }
+.m-mob [data-hero]:not(.is-in) .hero__fg { scale: 0 1; }
+
+/* Servicios: al entrar cada fila, la franja la cruza y la invierte */
+.m-mob .svc__band {
+    display: block; position: absolute; inset: -1px 0; background: #fff; mix-blend-mode: difference;
+    transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+}
+.m-mob .svc__row.is-in .svc__band {
+    transform: scaleX(1);
+    transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition-delay: calc(var(--d, 0) * 1ms + 250ms);
+}
+
+/* Sistema de Frutas Finas Durán: las conexiones se dibujan */
+.m-mob [data-sys] .sys__lines path { stroke-dashoffset: 1; }
+.m-mob [data-sys].is-in .sys__lines path { stroke-dashoffset: 0; transition: stroke-dashoffset 1400ms var(--ease-out) 350ms; }
+
+/* Proceso: el dibujo crece con cada paso que aparece */
+.m-mob .proc__draw g * { stroke-dashoffset: 1; }
+.m-mob .proc__draw g.is-drawn * { stroke-dashoffset: 0; transition: stroke-dashoffset 1200ms var(--ease-out); }
+
+/* Cierre: las dos franjas llegan y giran hasta formar la X */
+.m-mob [data-close].is-in .close__band { transition: transform 1300ms var(--ease-out) 150ms; }
+.m-mob [data-close]:not(.is-in) .close__band--a { transform: translateX(-130vw) rotate(0deg); }
+.m-mob [data-close]:not(.is-in) .close__band--b { transform: translateX(130vw) rotate(0deg); }
+.m-mob [data-close].is-in .close__copy { transition: opacity 800ms var(--ease-out) 700ms, translate 900ms var(--ease-out) 700ms; }
+.m-mob [data-close]:not(.is-in) .close__copy { opacity: 0; translate: 0 1.5rem; }

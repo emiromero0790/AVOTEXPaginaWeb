@@ -94,9 +94,10 @@
         gsap.registerPlugin(ScrollTrigger);
 
         var mm = gsap.matchMedia();
+        // El scroll solo dirige la animación en escritorio. En celular no hay pines
+        // ni scrub: ahí la página tiene su propio movimiento (ver mobileMotion).
         mm.add({
-            desk: '(min-width: 900px) and (prefers-reduced-motion: no-preference)',
-            mob: '(max-width: 899px) and (prefers-reduced-motion: no-preference)'
+            desk: '(min-width: 900px) and (prefers-reduced-motion: no-preference)'
         }, function (ctx) {
             var desk = ctx.conditions.desk;
             var mob = ctx.conditions.mob;
@@ -586,6 +587,120 @@
         }
     }
 
+    /* ---------- 5. Movimiento en celular ----------
+       Nada depende de la posición del scroll. Cada bloque entra con una
+       animación por tiempo la primera vez que aparece (aparecer, subir,
+       palabras que se escriben, franjas que barren), y los que llegan
+       juntos se escalonan. Sin JS, con movimiento reducido o al pasar a
+       escritorio, se quita .m-mob y todo queda en su composición final.
+       Las páginas pueden sumar lo suyo con window.VEXMobile.onIn(). */
+    var MOB_QUERY = '(max-width: 899px) and (prefers-reduced-motion: no-preference)';
+    var mobileHooks = [];
+    window.VEXMobile = {
+        query: MOB_QUERY,
+        onIn: function (selector, fn) { mobileHooks.push({ sel: selector, fn: fn }); }
+    };
+
+    // Qué se anima y cómo. Se omite lo que ya vive dentro de un bloque animado.
+    var RV_SKIP = '[data-hero], [data-dwh], [data-close], .folio, .index, [data-no-rv], .seek__card, .sr-only';
+    var RV_MEDIA = 'figure, picture, video, img, .device, .browser, .shot, svg, .tour__frame, .layer';
+    var RV_CANDIDATES = 'h2, h3, h4, p, li, figure, picture, video, img, .device, .browser, .shot, .btn, .link-arrow, details, .tour__frame, .layer, svg.proc__draw, .invest__card, .seek__options, .seek__result, .plan__card';
+
+    function mobileMotion() {
+        var mq = window.matchMedia(MOB_QUERY);
+        var io = null;
+        var tagged = [];
+
+        function tag() {
+            qa('main ' + RV_CANDIDATES.split(', ').join(', main ')).forEach(function (el) {
+                if (el.closest(RV_SKIP)) return;
+                // Va en orden del documento: si un ancestro ya se anima (un <li>, una
+                // tarjeta), su contenido se mueve con él. Las listas se animan por elemento.
+                if (el.parentElement && el.parentElement.closest('[data-rv]')) return;
+                var kind = el.matches(RV_MEDIA) ? 'media' : (el.hasAttribute('data-fill') && q('.w', el) ? 'words' : 'up');
+                el.setAttribute('data-rv', kind);
+                if (kind === 'words') qa('.w', el).forEach(function (w, i) { w.style.setProperty('--w', Math.min(i, 14)); });
+                tagged.push(el);
+            });
+            // Bloques con coreografía propia: se observan sin moverse como bloque
+            qa('[data-close], [data-sys], [data-proc-step], [data-svc-row]').forEach(function (el) {
+                if (!el.hasAttribute('data-rv')) { el.setAttribute('data-rv', 'self'); tagged.push(el); }
+            });
+        }
+
+        function reveal(el, delay) {
+            if (el.classList.contains('is-in')) return;
+            el.style.setProperty('--d', delay);
+            el.classList.add('is-in');
+            mobileHooks.forEach(function (h) { if (el.matches(h.sel)) h.fn(el); });
+        }
+
+        function enable() {
+            if (io || !('IntersectionObserver' in window)) return;
+            root.classList.add('m-mob');
+            if (!tagged.length) tag();
+            io = new IntersectionObserver(function (entries) {
+                var n = 0;
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    // Los que entran en el mismo cuadro se escalonan (máximo 6 pasos)
+                    reveal(e.target, Math.min(n++, 6) * 70);
+                    io.unobserve(e.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+            tagged.forEach(function (el) { if (!el.classList.contains('is-in')) io.observe(el); });
+            heroIntro();
+            autoplayVideos();
+        }
+        function disable() {
+            if (io) { io.disconnect(); io = null; }
+            root.classList.remove('m-mob');
+        }
+
+        mobileHooks.push({ sel: '[data-proc-step]', fn: function (step) {
+            var i = qa('[data-proc-step]').indexOf(step);
+            var g = q('[data-draw="' + i + '"]');
+            if (g) g.classList.add('is-drawn');
+        } });
+
+        if (mq.matches) enable();
+        var onChange = function () { if (mq.matches) enable(); else disable(); };
+        if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
+    }
+
+    // Portadas en celular: entran al cargar (it'sVEX se arma; en Desarrollo web, titular y navegador)
+    function heroIntro() {
+        qa('[data-hero], [data-dwh]').forEach(function (stage) {
+            if (stage.classList.contains('is-in')) return;
+            window.requestAnimationFrame(function () {
+                window.requestAnimationFrame(function () { stage.classList.add('is-in'); });
+            });
+        });
+    }
+
+    // Las grabaciones de la app se reproducen solas en bucle mientras se ven
+    function autoplayVideos() {
+        qa('[data-scrub-video]').forEach(function (video) {
+            if (video.__auto) return;
+            video.__auto = true;
+            var io = new IntersectionObserver(function (entries) {
+                var on = entries[0].isIntersecting;
+                if (!root.classList.contains('m-mob')) return;
+                if (on) {
+                    qa('source[data-src]', video).forEach(function (s) {
+                        if (!s.getAttribute('src')) { s.src = s.getAttribute('data-src'); video.load(); }
+                    });
+                    video.loop = true;
+                    var p = video.play();
+                    if (p && p.catch) p.catch(function () {});
+                } else if (!video.paused) {
+                    video.pause();
+                }
+            }, { threshold: 0.35 });
+            io.observe(video);
+        });
+    }
+
     function start() {
         splitFill();
         initFit();
@@ -593,6 +708,7 @@
         initFolio();
         initProjectIndex();
         initMotion();
+        mobileMotion();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
