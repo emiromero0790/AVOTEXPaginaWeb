@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Desarrollo web · Tu página a tu medida desde $4,999 MXN · it’sVEX</title>
+    <meta name="description" content="Páginas web a tu medida desde $4,999 MXN: landing, sitio corporativo, citas en línea, tienda en línea y e-commerce propio. Todos los paquetes con 10% de descuento. VEX, Morelia, Michoacán.">
+    <meta property="og:title" content="Tu página web, a tu medida · it’sVEX">
+    <meta property="og:description" content="Desde $4,999 MXN. Cinco paquetes desglosados, todos con 10% de descuento.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" type="image/png" href="images/vex%20logo%20final2.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="vex.css?v=20261207a">
+    <link rel="stylesheet" href="dw.css?v=20261207a">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="dw-page">
+
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="folio" data-folio>
+        <a class="folio__brand" href="index.html" aria-label="VEX, volver al inicio">
+            <img src="images/vex%20nombre.png" alt="VEX" width="466" height="192">
+        </a>
+        <p class="folio__chapter" aria-live="polite"><span class="sr-only">Sección actual: </span><span data-folio-label>Desarrollo web</span></p>
+        <nav class="folio__links" aria-label="Accesos rápidos">
+            <a href="index.html#servicios">Servicios</a>
+            <a href="#que-buscas">¿Qué buscas?</a>
+            <a href="#paquetes">Paquetes</a>
+            <a href="#ejemplo">Ejemplo</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <button class="folio__toggle" type="button" aria-expanded="false" aria-controls="indice" data-index-open>
+            <span class="folio__toggle-lines" aria-hidden="true"></span>
+            <span>Índice</span>
+        </button>
+    </header>
+
+    <div class="index" id="indice" data-index hidden>
+        <div class="index__inner">
+            <div class="index__top">
+                <p class="index__title">Índice</p>
+                <button class="index__close" type="button" data-index-close>Cerrar</button>
+            </div>
+            <nav aria-label="Índice de la página">
+                <ol class="index__list">
+                    <li><a href="#inicio">Tu página</a></li>
+                    <li><a href="#incluye">Qué incluye</a></li>
+                    <li><a href="#que-buscas">¿Qué buscas?</a></li>
+                    <li><a href="#paquetes">Paquetes</a></li>
+                    <li><a href="#ejemplo">Ejemplo</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ol>
+                <ul class="index__pages">
+                    <li><a href="index.html">Inicio de VEX</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="betweenus.html">Between Us</a></li>
+                    <li><a href="avisosprivacidad.html">Aviso de privacidad</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <main id="contenido">
+
+        <!-- ============ 1 · HERO: tres planos (cuadrícula, navegador, titular) ============ -->
+        <section class="dwh g-dark" id="inicio" data-chapter="Desarrollo web" aria-labelledby="dwh-title">
+            <div class="dwh__stage" data-dwh>
+                <div class="dwh__grid" aria-hidden="true" data-dwh-grid></div>
+                <p class="dwh__word" aria-hidden="true" data-dwh-word>WEB</p>
+
+                <div class="dwh__copy" data-dwh-copy>
+                    <p class="dwh__kicker">Desarrollo web · Morelia, Michoacán</p>
+                    <h1 class="dwh__title" id="dwh-title">Tu página web,<br>hecha a <em>tu medida.</em></h1>
+                    <p class="dwh__lede">Diseñada para tu negocio, lista para celular y conectada a tu WhatsApp. Una sola página o un sistema completo: tú decides hasta dónde llega.</p>
+                    <div class="dwh__price">
+                        <p class="dwh__from">Desde <strong>$4,999</strong> <span>MXN</span></p>
+                        <p class="dwh__off"><span class="tag">−10%</span> en todos los paquetes</p>
+                    </div>
+                    <div class="dwh__actions">
+                        <a class="btn btn--light btn--lg" href="#que-buscas">Encontrar mi paquete</a>
+                        <a class="link-arrow" href="#paquetes">Ver precios <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+
+                <figure class="dwh__shot" data-dwh-shot>
+                    <div class="browser" data-dwh-browser>
+                        <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>Between Us</span></div>
+                        <div class="browser__view">
+                            <img src="assets/vex/dw-bu-desktop.webp" alt="Portada del sitio de Between Us hecho por VEX: «Cuenta lo que sientes. Llega con contexto. Avanza entre nosotros.»" width="1280" height="12126" decoding="async" fetchpriority="high">
+                        </div>
+                    </div>
+                    <figcaption>Sitio de Between Us, hecho por VEX.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ 2 · ¿TE PASA? ============ -->
+        <section class="pain g-light" data-chapter="¿Te pasa?" aria-labelledby="pain-title">
+            <h2 class="pain__title" id="pain-title" data-fill>¿Te pasa alguna de estas?</h2>
+            <ol class="pain__list">
+                <li class="pain__item" data-pain>
+                    <h3>«Nadie me encuentra en internet.»</h3>
+                    <p>Te buscan en Google y aparece tu competencia. Tu página nueva queda lista para que Google la muestre.</p>
+                </li>
+                <li class="pain__item" data-pain>
+                    <h3>«Mi página se ve mal en el celular.»</h3>
+                    <p>Casi todos tus clientes te ven desde el teléfono. La diseñamos primero para celular y después para la computadora.</p>
+                </li>
+                <li class="pain__item" data-pain>
+                    <h3>«Entran a mi página y nadie escribe.»</h3>
+                    <p>Cada pantalla lleva su botón de WhatsApp y un formulario que te llega al momento.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ============ 3 · QUÉ INCLUYE + INVERSIÓN ============ -->
+        <section class="inc g-dark" id="incluye" data-chapter="Qué incluye" aria-labelledby="inc-title">
+            <div class="inc__main">
+                <h2 class="inc__title" id="inc-title" data-fill>Lo que incluye tu página.</h2>
+                <ul class="inc__list">
+                    <li data-inc>Diseño hecho para tu negocio, no una plantilla reciclada</li>
+                    <li data-inc>Se ve bien en celular, tableta y computadora</li>
+                    <li data-inc>Botón de WhatsApp y formulario de contacto</li>
+                    <li data-inc>Tus servicios o productos con fotos y textos claros</li>
+                    <li data-inc>Candado de seguridad (https) y carga rápida</li>
+                    <li data-inc>Medición de visitas: sabes cuánta gente entra y de dónde llega</li>
+                    <li data-inc>La publicamos nosotros y te enseñamos a usarla</li>
+                </ul>
+            </div>
+            <aside class="invest" aria-labelledby="invest-title">
+                <div class="invest__card">
+                    <p class="invest__label" id="invest-title">Inversión</p>
+                    <p class="invest__price"><span>Desde</span> $4,999 <small>MXN</small></p>
+                    <p class="invest__now"><span class="tag tag--ink">−10%</span> Con descuento: <strong>$4,499</strong></p>
+                    <p class="invest__text">Página de una sola sección para darte a conocer. Sitios con más secciones, citas en línea y tiendas tienen su propio paquete, abajo y desglosado.</p>
+                    <p class="invest__text">El precio final te lo damos por escrito antes de empezar.</p>
+                    <a class="btn btn--ink" href="#que-buscas">¿Qué buscas? <span aria-hidden="true">↓</span></a>
+                </div>
+            </aside>
+        </section>
+
+        <!-- ============ 4 · ¿QUÉ BUSCAS? (movimiento propio de esta página) ============ -->
+        <section class="seek g-light" id="que-buscas" data-chapter="¿Qué buscas?" aria-labelledby="seek-title">
+            <header class="seek__head">
+                <h2 class="seek__title" id="seek-title">¿Qué buscas?</h2>
+                <p class="seek__lede">Elige lo que más se parece a tu negocio. Te mostramos el paquete que le queda, con su precio ya con descuento.</p>
+            </header>
+            <div class="seek__body">
+                <div class="seek__options" role="radiogroup" aria-label="¿Qué buscas para tu negocio?" data-seek>
+                    <button class="seek__opt" type="button" role="radio" aria-checked="true" data-plan="landing">
+                        <span class="seek__q">Darme a conocer y que me escriban</span>
+                        <span class="seek__a">Landing</span>
+                    </button>
+                    <button class="seek__opt" type="button" role="radio" aria-checked="false" data-plan="corporativo" tabindex="-1">
+                        <span class="seek__q">Presentar mi empresa completa</span>
+                        <span class="seek__a">Sitio corporativo</span>
+                    </button>
+                    <button class="seek__opt" type="button" role="radio" aria-checked="false" data-plan="citas" tabindex="-1">
+                        <span class="seek__q">Que mis clientes agenden citas solos</span>
+                        <span class="seek__a">Citas y reservas</span>
+                    </button>
+                    <button class="seek__opt" type="button" role="radio" aria-checked="false" data-plan="tienda" tabindex="-1">
+                        <span class="seek__q">Vender en línea, rápido</span>
+                        <span class="seek__a">Tienda en línea</span>
+                    </button>
+                    <button class="seek__opt" type="button" role="radio" aria-checked="false" data-plan="ecommerce" tabindex="-1">
+                        <span class="seek__q">Vender con mi propio sistema</span>
+                        <span class="seek__a">E-commerce a la medida</span>
+                    </button>
+                </div>
+
+                <div class="seek__result" aria-live="polite" data-seek-result>
+                    <span class="seek__wipe" aria-hidden="true" data-seek-wipe></span>
+                    <div class="seek__card" data-seek-card>
+                        <p class="seek__tag" data-r="tag">Una sola página</p>
+                        <h3 class="seek__name" data-r="name">Landing para darte a conocer</h3>
+                        <p class="seek__was">Antes <s data-r="was">$4,999</s></p>
+                        <p class="seek__now"><span data-r="now">$4,499</span> <small>MXN</small></p>
+                        <ul class="seek__inc" data-r="inc">
+                            <li>Información de tu negocio</li><li>Tus servicios</li><li>Contacto y botón de WhatsApp</li>
+                        </ul>
+                        <a class="link-arrow" href="#plan-landing" data-r="link">Ver el desglose completo <span aria-hidden="true">↓</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 5 · PAQUETES DESGLOSADOS (tarjetas que se apilan) ============ -->
+        <section class="plans g-light" id="paquetes" data-chapter="Paquetes" aria-labelledby="plans-title">
+            <header class="plans__head">
+                <h2 class="plans__title" id="plans-title" data-fill>Todos los paquetes, desglosados.</h2>
+                <p class="plans__note"><span class="tag tag--ink">−10%</span> El descuento ya está aplicado en cada precio. Arriba ves el precio normal, tachado.</p>
+            </header>
+
+            <ol class="plans__list">
+                <li class="plan" id="plan-landing" data-plan-card>
+                    <article class="plan__card">
+                        <header class="plan__top">
+                            <p class="plan__kind">Una sola página</p>
+                            <h3 class="plan__name">Landing para darte a conocer</h3>
+                            <p class="plan__for">Para emprendedores, profesionistas y negocios que quieren empezar a recibir mensajes.</p>
+                        </header>
+                        <div class="plan__price">
+                            <p class="plan__was">Precio normal <s>$4,999</s></p>
+                            <p class="plan__now">$4,499 <small>MXN</small></p>
+                            <p class="plan__save">Ahorras $500</p>
+                        </div>
+                        <div class="plan__detail">
+                            <h4>Qué incluye</h4>
+                            <ul class="plan__inc">
+                                <li>Una página con la información de tu negocio</li>
+                                <li>Tus servicios, con fotos y textos claros</li>
+                                <li>Sección de contacto con formulario</li>
+                                <li>Botón de WhatsApp siempre a la mano</li>
+                                <li>Diseño para celular, tableta y computadora</li>
+                            </ul>
+                            <a class="btn btn--ink" href="mailto:dev@vex-mx.com?subject=Quiero%20la%20landing%20(%244%2C499)">Quiero esta página</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="plan" id="plan-corporativo" data-plan-card>
+                    <article class="plan__card">
+                        <header class="plan__top">
+                            <p class="plan__kind">Varias secciones</p>
+                            <h3 class="plan__name">Sitio corporativo para PyME</h3>
+                            <p class="plan__for">Para empresas que necesitan contar quiénes son, qué hacen y mostrar su trabajo.</p>
+                        </header>
+                        <div class="plan__price">
+                            <p class="plan__was">Precio normal <s>$10,000 a $30,000</s></p>
+                            <p class="plan__now">$9,000 <span class="plan__to">a</span> $27,000 <small>MXN</small></p>
+                            <p class="plan__save">El precio depende del número de secciones y del contenido</p>
+                        </div>
+                        <div class="plan__detail">
+                            <h4>Qué incluye</h4>
+                            <ul class="plan__inc">
+                                <li>Inicio</li>
+                                <li>Nosotros</li>
+                                <li>Servicios</li>
+                                <li>Galería de tu trabajo</li>
+                                <li>Contacto con formulario y WhatsApp</li>
+                            </ul>
+                            <a class="btn btn--ink" href="mailto:dev@vex-mx.com?subject=Quiero%20un%20sitio%20corporativo">Cotizar mi sitio</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="plan" id="plan-citas" data-plan-card>
+                    <article class="plan__card">
+                        <header class="plan__top">
+                            <p class="plan__kind">Agenda en línea</p>
+                            <h3 class="plan__name">Página de citas y reservas</h3>
+                            <p class="plan__for">Para consultorios, estéticas, talleres, despachos y cualquier negocio que trabaja con horario.</p>
+                        </header>
+                        <div class="plan__price">
+                            <p class="plan__was">Precio normal <s>$12,000</s></p>
+                            <p class="plan__now">$10,800 <small>MXN</small></p>
+                            <p class="plan__save">Ahorras $1,200</p>
+                        </div>
+                        <div class="plan__detail">
+                            <h4>Qué incluye</h4>
+                            <ul class="plan__inc">
+                                <li>Calendario para que tus clientes elijan día y hora</li>
+                                <li>Tu disponibilidad, siempre al día</li>
+                                <li>Confirmación por WhatsApp o correo</li>
+                                <li>Panel para ver y organizar tus citas</li>
+                            </ul>
+                            <a class="btn btn--ink" href="mailto:dev@vex-mx.com?subject=Quiero%20una%20p%C3%A1gina%20de%20citas%20(%2410%2C800)">Quiero mi agenda en línea</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="plan" id="plan-tienda" data-plan-card>
+                    <article class="plan__card">
+                        <header class="plan__top">
+                            <p class="plan__kind">Vender en línea</p>
+                            <h3 class="plan__name">Tienda en línea con plantilla</h3>
+                            <p class="plan__for">Para vender pronto, sobre una plataforma probada como Shopify o Tiendanube.</p>
+                        </header>
+                        <div class="plan__price">
+                            <p class="plan__was">Precio normal <s>$18,000 a $40,000</s></p>
+                            <p class="plan__now">$16,200 <span class="plan__to">a</span> $36,000 <small>MXN</small></p>
+                            <p class="plan__save">El precio depende del número de productos y de la plataforma</p>
+                        </div>
+                        <div class="plan__detail">
+                            <h4>Qué incluye</h4>
+                            <ul class="plan__inc">
+                                <li>Catálogo de productos</li>
+                                <li>Carrito de compras</li>
+                                <li>Pagos en línea</li>
+                                <li>Montada sobre una plataforma tipo Shopify o Tiendanube</li>
+                            </ul>
+                            <a class="btn btn--ink" href="mailto:dev@vex-mx.com?subject=Quiero%20una%20tienda%20en%20l%C3%ADnea">Cotizar mi tienda</a>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="plan" id="plan-ecommerce" data-plan-card>
+                    <article class="plan__card plan__card--dark">
+                        <header class="plan__top">
+                            <p class="plan__kind">Sistema propio</p>
+                            <h3 class="plan__name">E-commerce a la medida</h3>
+                            <p class="plan__for">Para negocios que necesitan su propia lógica de venta, inventario y operación, sin depender de una plataforma.</p>
+                        </header>
+                        <div class="plan__price">
+                            <p class="plan__was">Precio normal <s>desde $30,000</s></p>
+                            <p class="plan__now"><span class="plan__to">Desde</span> $27,000 <small>MXN</small></p>
+                            <p class="plan__save">Los proyectos complejos pueden pasar de $100,000</p>
+                        </div>
+                        <div class="plan__detail">
+                            <h4>Qué incluye</h4>
+                            <ul class="plan__inc">
+                                <li>Sistema propio, hecho para tu forma de vender</li>
+                                <li>Panel de administración</li>
+                                <li>Lógica de inventario</li>
+                                <li>Pagos, pedidos y clientes en un solo lugar</li>
+                            </ul>
+                            <a class="btn btn--light" href="mailto:dev@vex-mx.com?subject=Quiero%20un%20e-commerce%20a%20la%20medida">Platicar mi proyecto</a>
+                        </div>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ============ 6 · EJEMPLO: Between Us se recorre dentro del navegador ============ -->
+        <section class="demo g-dark" id="ejemplo" data-chapter="Ejemplo" aria-labelledby="demo-title">
+            <div class="demo__stage" data-demo>
+                <header class="demo__head">
+                    <h2 class="demo__title" id="demo-title">Así se ve un sitio hecho por nosotros.</h2>
+                    <p class="demo__lede">Between Us, de nuestro portafolio. Baja y recórrelo aquí mismo.</p>
+                </header>
+
+                <ol class="demo__notes" data-demo-notes>
+                    <li class="is-on"><h3>Portada que dice qué es</h3><p>En un vistazo sabes qué ofrece y qué hacer después.</p></li>
+                    <li><h3>Cómo funciona</h3><p>Pasos cortos, con capturas reales en lugar de promesas.</p></li>
+                    <li><h3>Confianza</h3><p>Privacidad y forma de trabajo explicadas sin letras chiquitas.</p></li>
+                    <li><h3>Precio claro</h3><p>Un plan, con lo que incluye a la vista.</p></li>
+                    <li><h3>Preguntas y contacto</h3><p>Las dudas se resuelven antes de escribir, y escribir está a un clic.</p></li>
+                </ol>
+
+                <div class="demo__screens">
+                    <div class="browser browser--lg">
+                        <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>Between Us</span></div>
+                        <div class="browser__view" data-demo-view>
+                            <img src="assets/vex/dw-bu-desktop.webp" alt="Sitio completo de Between Us en computadora: portada, cómo funciona, privacidad, precio, preguntas frecuentes y contacto" width="1280" height="12126" loading="lazy" decoding="async" data-demo-img>
+                        </div>
+                    </div>
+                    <div class="device demo__phone">
+                        <div class="device__screen demo__phone-screen" data-demo-phone>
+                            <img src="assets/vex/dw-bu-mobile.webp" alt="El mismo sitio de Between Us en celular" width="780" height="7200" loading="lazy" decoding="async" data-demo-phone-img>
+                        </div>
+                        <img class="device__frame" src="assets/vex/iphone.svg" alt="" width="452" height="900" aria-hidden="true">
+                    </div>
+                </div>
+
+                <p class="demo__live"><a class="link-arrow" href="betweenus.html">Ver Between Us en vivo <span aria-hidden="true">→</span></a></p>
+            </div>
+        </section>
+
+        <!-- ============ 7 · CÓMO TRABAJAMOS (recorrido lateral) ============ -->
+        <section class="how g-light" id="como-trabajamos" data-chapter="Cómo trabajamos" aria-labelledby="how-title">
+            <div class="how__stage" data-how>
+                <h2 class="how__title" id="how-title">Cómo trabajamos.</h2>
+                <ol class="how__track" data-how-track>
+                    <li class="how__step">
+                        <span class="how__n" aria-hidden="true">1</span>
+                        <h3>Platicamos</h3>
+                        <p>Nos cuentas qué vendes, a quién y qué quieres que pase cuando alguien entre a tu página.</p>
+                    </li>
+                    <li class="how__step">
+                        <span class="how__n" aria-hidden="true">2</span>
+                        <h3>Precio por escrito</h3>
+                        <p>Te proponemos el paquete que te queda y te damos el precio final y la fecha de entrega por escrito.</p>
+                    </li>
+                    <li class="how__step">
+                        <span class="how__n" aria-hidden="true">3</span>
+                        <h3>Diseño con tu marca</h3>
+                        <p>Primero ves la portada con tu nombre, tus colores y tu giro. Ajustamos contigo antes de construir el resto.</p>
+                    </li>
+                    <li class="how__step">
+                        <span class="how__n" aria-hidden="true">4</span>
+                        <h3>La publicamos</h3>
+                        <p>La ponemos en línea, revisamos que todo funcione y te enseñamos a usarla.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ 8 · PREGUNTAS ============ -->
+        <section class="faq g-light" id="preguntas" data-chapter="Preguntas" aria-labelledby="faq-title">
+            <h2 class="faq__title" id="faq-title" data-fill>Preguntas comunes.</h2>
+            <div class="faq__list">
+                <details class="faq__item">
+                    <summary>¿Cómo se aplica el 10% de descuento?</summary>
+                    <p>Ya está aplicado en todos los precios de esta página. Arriba de cada precio ves el precio normal tachado, para que sepas cuánto ahorras.</p>
+                </details>
+                <details class="faq__item">
+                    <summary>¿Por qué algunos paquetes tienen un rango de precio?</summary>
+                    <p>Porque dependen del tamaño: cuántas secciones lleva tu sitio, cuántos productos tiene tu tienda o qué tan compleja es la lógica de tu sistema. Antes de empezar te damos el precio final por escrito.</p>
+                </details>
+                <details class="faq__item">
+                    <summary>Ya tengo página, ¿me la pueden rehacer?</summary>
+                    <p>Sí. Revisamos lo que tienes, aprovechamos lo que funciona y la rehacemos en el paquete que mejor le quede.</p>
+                </details>
+                <details class="faq__item">
+                    <summary>¿Puedo empezar con una landing y crecer después?</summary>
+                    <p>Sí. Muchos negocios empiezan con una sola página y después suman secciones, citas en línea o una tienda.</p>
+                </details>
+                <details class="faq__item">
+                    <summary>¿El dominio y el hosting están incluidos?</summary>
+                    <p>Te ayudamos a elegirlos y a contratarlos a tu nombre. Su costo depende del proveedor y lo vemos contigo al cotizar.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ============ 9 · CIERRE (las franjas forman la X de VEX) ============ -->
+        <section class="close g-dark" id="contacto" data-chapter="Contacto" aria-labelledby="close-title">
+            <div class="close__stage" data-close>
+                <span class="close__band close__band--a" aria-hidden="true" data-close-band="a"></span>
+                <span class="close__band close__band--b" aria-hidden="true" data-close-band="b"></span>
+                <div class="close__copy">
+                    <h2 class="close__title" id="close-title">Empecemos<br>tu página.</h2>
+                    <p class="close__text">Cuéntanos qué buscas y te respondemos con el paquete que te queda y su precio, ya con el 10% de descuento.</p>
+                    <div class="close__actions">
+                        <a class="btn btn--light btn--lg" href="mailto:dev@vex-mx.com?subject=Quiero%20mi%20p%C3%A1gina%20web">Escribir a VEX</a>
+                        <a class="close__mail" href="mailto:dev@vex-mx.com">dev@vex-mx.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot g-dark" data-chapter="Contacto">
+        <div class="foot__grid">
+            <div class="foot__brand">
+                <img src="images/vex%20logo%20final2.png" alt="VEX" width="190" height="190" loading="lazy">
+                <p>it’sVEX. Empresa de desarrollo y marketing digital.<br>Morelia, Michoacán, México.</p>
+            </div>
+            <nav class="foot__col" aria-label="Proyectos">
+                <h2>Proyectos</h2>
+                <a href="index.html#frutas-finas-duran">Frutas Finas Durán</a>
+                <a href="avotex.html">AVOTEX</a>
+                <a href="betweenus.html">Between Us</a>
+            </nav>
+            <nav class="foot__col" aria-label="Empresa">
+                <h2>Empresa</h2>
+                <a href="index.html#servicios">Servicios</a>
+                <a href="#paquetes">Paquetes web</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <div class="foot__col">
+                <h2>Contacto</h2>
+                <a href="mailto:dev@vex-mx.com">dev@vex-mx.com</a>
+                <a href="avisosprivacidad.html">Aviso de privacidad</a>
+            </div>
+        </div>
+        <div class="foot__base">
+            <p>© 2026 VEX. Todos los derechos reservados.</p>
+            <p class="foot__word" aria-hidden="true">VEX</p>
+        </div>
+    </footer>
+
+    <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="vex.js?v=20261207a" defer></script>
+    <script src="dw.js?v=20261207a" defer></script>
+</body>
+</html>
